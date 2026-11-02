@@ -4,3 +4,4 @@ runs
 .git
 **/__pycache__
 .pytest_cache
+commercial_auto

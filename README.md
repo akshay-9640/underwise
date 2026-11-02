@@ -4,6 +4,15 @@ Underwise reviews commercial property insurance submissions before an underwrite
 
 The model reads documents. It never decides a rule, picks between sources, or invents a value: every value it reports must come with a quote that code finds on the stated page, or the value is not used.
 
+Underwise covers two lines of business with the same approach:
+
+| Line | What it reviews | Where |
+|---|---|---|
+| Commercial property | Broker email, application PDF, locations CSV, loss runs; 5 rules; FastAPI web app and a [live showcase](https://underwise-blond.vercel.app) | this page, `src/underwise/` |
+| Commercial auto | A zipped broker package of workbooks, scanned PDFs, MVRs, loss runs and IFTA filings; local OCR, driver and vehicle reconciliation, 16 guideline rules, pseudonymized AI analysis, sign-in, roles and encryption at rest; Streamlit review app | [commercial_auto/](commercial_auto/README.md) |
+
+The rest of this page describes the property line.
+
 All companies, people, addresses and rules in this repo are fictional. The output is readiness for human review, not a coverage, pricing or binding decision.
 
 ## How a packet is processed
@@ -108,6 +117,7 @@ src/underwise/
 data/            rules.json, field_specification.json, sample packets
 scripts/         sample packet generator (dev only)
 evals/           live accuracy report
+commercial_auto/ the commercial auto line (own package, tests and README)
 ```
 
 ## Limitations

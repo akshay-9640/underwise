@@ -6,3 +6,7 @@ runs/
 .env
 .DS_Store
 dist/
+commercial_auto/sample/
+.secrets/
+secure_runs/
+*.egg-info/

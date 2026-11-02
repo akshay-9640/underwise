@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knight-commercial-auto-intake"
+version = "0.3.0"
+description = "Evidence-backed commercial auto intake case study"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.8,<3",
+    "pdfplumber>=0.11,<1",
+    "openpyxl>=3.1,<4",
+    "pypdfium2>=4.30,<6",   # page rendering for OCR and scan previews
+    "pillow>=10",           # image attachments and page crops
+    "numpy>=1.26",          # ink profile for table row strips
+    "openai>=2.0,<3",       # runtime AI provider (optional at run time: no key -> AI unavailable)
+    "streamlit>=1.40,<2",   # local review interface
+    "pandas>=2.2",
+    "cryptography>=46,<52", # authenticated encryption for the local secure profile
+]
+
+[tool.setuptools.packages.find]
+include = ["knight_intake*"]
+
+[tool.setuptools.package-data]
+knight_intake = ["guideline.v1.json", "guideline.v2.json", "ocr_boxes.swift"]
